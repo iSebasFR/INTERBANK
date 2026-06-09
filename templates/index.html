@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interbank - Footer + Chatbot Flotante</title>
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f7fc;
+        }
+
+        /* ==================== HEADER (NAVBAR) ==================== */
+        .interbank-header {
+            width: 100%;
+            position: relative;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .top-bar {
+            background-color: #003DA5;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            height: 56px;
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .top-nav li a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .top-nav li a:hover {
+            opacity: 0.75;
+        }
+
+        .main-bar {
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 0 32px;
+            min-height: 70px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 35px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .main-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-menu li a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1A1A1A;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .main-menu li a:hover {
+            color: #00C853;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .icon-group {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .icon-link {
+            color: #2c2c2c;
+            font-size: 1.3rem;
+            transition: color 0.2s;
+        }
+
+        .icon-link:hover {
+            color: #00C853;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.9rem;
+        }
+
+        .btn {
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .btn-green {
+            background-color: #00C853;
+            color: white;
+            border: 1px solid #00C853;
+        }
+
+        .btn-green:hover {
+            background-color: #00a844;
+        }
+
+        .btn-blue {
+            background-color: #003DA5;
+            color: white;
+            border: 1px solid #003DA5;
+        }
+
+        .btn-blue:hover {
+            background-color: #002d7a;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-radius: 8px;
+            z-index: 1050;
+            top: 110%;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: #1A1A1A;
+            padding: 12px 18px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f5f9ff;
+            color: #003DA5;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropbtn {
+            background-color: #00C853;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #003DA5;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background-color: white;
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border-top: 1px solid #eaeaea;
+            gap: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        @media screen and (max-width: 920px) {
+            .main-menu { display: none; }
+            .hamburger { display: block; margin-left: 1rem; }
+            .nav-left { flex: 1; }
+        }
+
+        /* ==================== CARRUSEL (SLIDER) ==================== */
+        .hero-carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background-color: #1a1a1a;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+            background-size: cover;
+            background-position: center center;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 100%);
+        }
+
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            z-index: 2;
+            padding-left: 200px;
+            max-width: 600px;
+            color: white;
+        }
+
+        .slide-content h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .slide-content p {
+            font-size: 18px;
+            margin-bottom: 28px;
+        }
+
+        .btn-carousel {
+            display: inline-block;
+            background-color: white;
+            color: #00C853;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-carousel:hover {
+            background-color: #00C853;
+            color: white;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            z-index: 10;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 2.5rem;
+            background: transparent !important;
+            border: none !important;
+            padding: 12px;
+        }
+
+        .carousel-arrow:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .arrow-left { left: 20px; }
+        .arrow-right { right: 20px; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 14px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: white;
+            width: 16px;
+            height: 16px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .slide-content { padding-left: 30px; max-width: 85%; }
+            .slide-content h2 { font-size: 28px; }
+            .carousel-container { height: 450px; }
+        }
+
+        /* ========== SECCIÓN: PRODUCTOS + CAJA SORPRESAS ========== */
+        .products-section {
+            background-color: #FFFFFF;
+            padding: 60px 32px 80px 32px;
+        }
+
+        .products-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .products-grid-wrapper {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-header-center h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin: 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .product-card {
+            background: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 14px;
+            padding: 18px 10px;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+            border-color: #00C853;
+        }
+
+        .product-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .product-card:nth-child(1) .product-icon { color: #003DA5; }
+        .product-card:nth-child(2) .product-icon { color: #00C853; }
+        .product-card:nth-child(3) .product-icon { color: #FFA000; }
+        .product-card:nth-child(4) .product-icon { color: #003DA5; }
+        .product-card:nth-child(5) .product-icon { color: #00C853; }
+        .product-card:nth-child(6) .product-icon { color: #003DA5; }
+        .product-card:nth-child(7) .product-icon { color: #00C853; }
+        .product-card:nth-child(8) .product-icon { color: #FFA000; }
+        .product-card:nth-child(9) .product-icon { color: #003DA5; }
+
+        .product-card h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .surprise-box-wrapper {
+            flex: 1;
+            min-width: 280px;
+            max-width: 360px;
+            margin-top: 60px;
+        }
+
+        .surprise-card {
+            background-color: #00C853;
+            border-radius: 24px;
+            padding: 28px 20px;
+            position: relative;
+            box-shadow: 0 15px 30px -8px rgba(0, 200, 83, 0.35);
+            width: 100%;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .surprise-card:hover {
+            transform: scale(1.01);
+        }
+
+        .gift-corner {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.6rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .badge-for-you {
+            display: inline-block;
+            background-color: #003DA5;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .surprise-card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .surprise-subtitle {
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .dni-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .dni-input {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            background-color: white;
+            color: #1A1A1A;
+            outline: none;
+            width: 100%;
+        }
+
+        .dni-input::placeholder {
+            color: #9e9e9e;
+            font-weight: 400;
+        }
+
+        .btn-surprise {
+            background-color: #003DA5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-surprise:hover {
+            background-color: #002d7a;
+            transform: scale(0.98);
+        }
+
+        .legal-note {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.8);
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        @media screen and (max-width: 1000px) {
+            .products-grid { gap: 12px; }
+            .product-card { padding: 14px 8px; }
+            .product-icon { font-size: 1.7rem; }
+            .product-card h3 { font-size: 0.8rem; }
+        }
+
+        @media screen and (max-width: 860px) {
+            .products-container { flex-direction: column; align-items: stretch; }
+            .surprise-box-wrapper { max-width: 100%; width: 100%; margin-top: 20px; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .section-header-center h2 { font-size: 24px; }
+            .products-section { padding: 40px 20px 80px 20px; }
+        }
+
+        @media screen and (max-width: 550px) {
+            .products-section { padding: 40px 20px 80px 20px; }
+            .products-grid { grid-template-columns: 1fr; gap: 12px; }
+            .surprise-card { padding: 24px 16px; }
+            .surprise-card h3 { font-size: 1.3rem; }
+        }
+
+        /* ========== SECCIÓN PUNTAJE CREDITICIO FLOTANTE ========== */
+        .floating-credit-wrapper {
+            position: relative;
+            background-color: #003DA5;
+            padding: 0 32px;
+        }
+
+        .floating-credit-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .credit-score-float {
+            background-color: #F7B600;
+            border-radius: 20px;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 95px;
+            width: 70%;
+            margin: 0 auto;
+            position: relative;
+            top: -42px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .credit-score-float:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .score-left-float {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            flex: 2;
+            justify-content: center;
+        }
+
+        .score-image-float {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .score-text-float {
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .score-text-float h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .score-text-float p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #FFFFFF;
+            opacity: 0.95;
+        }
+
+        .score-arrow-float {
+            font-size: 1.8rem;
+            color: #003DA5;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .credit-score-float:hover .score-arrow-float {
+            transform: translateX(6px);
+        }
+
+        /* ========== SECCIÓN SOLUCIONES DIGITALES ========== */
+        .digital-solutions {
+            background: linear-gradient(135deg, #003DA5 0%, #002a7a 100%);
+            padding: 50px 32px 80px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .digital-solutions::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .solutions-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .solutions-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .solutions-title h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        .solutions-title h2 span {
+            font-weight: 900;
+            background: linear-gradient(120deg, #FFFFFF, #B8E1FF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .solutions-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #00C853, #F7B600);
+            border-radius: 3px;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .solution-card {
+            background: linear-gradient(145deg, #2E5BA5, #1e4580);
+            border-radius: 28px;
+            padding: 36px 28px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .solution-card:hover::before {
+            left: 100%;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-12px);
+            background: linear-gradient(145deg, #3668b5, #255396);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .solution-icon-wrapper {
+            background: rgba(255, 255, 255, 0.12);
+            width: 80px;
+            height: 80px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .solution-card:hover .solution-icon-wrapper {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05) rotate(5deg);
+            border-radius: 32px;
+        }
+
+        .solution-icon {
+            font-size: 3rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .solution-card:hover .solution-icon {
+            transform: scale(1.1);
+        }
+
+        .solution-card h3 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .solution-description {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
+            flex-grow: 1;
+        }
+
+        .solution-link {
+            color: #F7B600;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            width: fit-content;
+            letter-spacing: 0.3px;
+        }
+
+        .solution-link i {
+            font-size: 0.85rem;
+            transition: transform 0.3s ease;
+        }
+
+        .solution-link:hover {
+            color: #FFD54F;
+            gap: 15px;
+        }
+
+        .solution-link:hover i {
+            transform: translateX(8px);
+        }
+
+        .solution-card:nth-child(1)::after {
+            content: '✨';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .solution-card:nth-child(2)::after {
+            content: '⚡';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .solution-card:nth-child(3)::after {
+            content: '🐷';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* ========== FOOTER - 5 COLUMNAS ========== */
+        .interbank-footer {
+            background-color: #FFFFFF;
+            border-top: 1px solid #E0E0E0;
+            padding: 50px 32px 30px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1.2fr 0.8fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .footer-app-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .footer-logo-text h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #1A1A1A;
+            margin-bottom: 4px;
+        }
+
+        .footer-logo-text p {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #555555;
+        }
+
+        .app-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .app-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1A1A1A;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .app-btn i {
+            font-size: 1rem;
+        }
+
+        .app-btn:hover {
+            background-color: #003DA5;
+            transform: translateY(-2px);
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-col h4 {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #1A1A1A;
+            margin-bottom: 20px;
+            letter-spacing: -0.2px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #555555;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #00C853;
+        }
+
+        .legal-section {
+            margin-top: 20px;
+        }
+
+        .legal-section h4 {
+            margin-bottom: 16px;
+        }
+
+        .footer-contact p {
+            font-size: 0.7rem;
+            color: #555555;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .whatsapp-contact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .whatsapp-contact i {
+            font-size: 1.4rem;
+            color: #25D366;
+        }
+
+        .whatsapp-number {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #003DA5;
+            text-decoration: none;
+        }
+
+        .whatsapp-number:hover {
+            color: #00C853;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #E0E0E0;
+            gap: 20px;
+        }
+
+        .copyright {
+            font-size: 0.65rem;
+            color: #555555;
+            line-height: 1.5;
+        }
+
+        .footer-right-icons {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .social-icons a {
+            color: #555555;
+            font-size: 1.1rem;
+            transition: color 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            color: #00C853;
+        }
+
+        .legal-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .legal-icons a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #555555;
+            transition: color 0.2s ease;
+        }
+
+        .legal-icons a i {
+            font-size: 0.9rem;
+        }
+
+        .legal-icons a:hover {
+            color: #00C853;
+        }
+
+        @media screen and (max-width: 1100px) {
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            .footer-app-column {
+                grid-column: span 2;
+            }
+        }
+
+        @media screen and (max-width: 860px) {
+            .floating-credit-wrapper { padding: 0 20px; }
+            .credit-score-float { width: 100%; height: auto; top: -30px; padding: 16px 20px; flex-wrap: wrap; gap: 12px; }
+            .score-left-float { flex: 1; gap: 20px; justify-content: center; flex-wrap: wrap; }
+            .solutions-grid { grid-template-columns: 1fr; gap: 28px; }
+            .solutions-title h2 { font-size: 28px; }
+            .digital-solutions { padding: 40px 24px 60px 24px; }
+            .interbank-footer { padding: 40px 20px 30px; }
+            .footer-top { grid-template-columns: 1fr; gap: 35px; }
+            .footer-app-column { grid-column: span 1; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-right-icons { justify-content: center; }
+        }
+
+        @media screen and (max-width: 550px) {
+            .score-left-float { flex-direction: row; gap: 12px; flex-wrap: wrap; justify-content: center; }
+            .score-image-float { width: 40px; height: 40px; }
+            .score-text-float h3 { font-size: 1rem; }
+            .score-text-float p { font-size: 0.7rem; }
+            .credit-score-float { top: -25px; padding: 12px 16px; }
+            .solutions-title h2 { font-size: 22px; }
+            .solution-card { padding: 24px 18px; }
+            .solution-icon-wrapper { width: 55px; height: 55px; }
+            .solution-icon { font-size: 2rem; }
+            .solution-card h3 { font-size: 1.2rem; }
+            .app-buttons { justify-content: center; }
+            .footer-logo-area { justify-content: center; }
+            .footer-logo-text { text-align: center; }
+            .footer-col { align-items: center; text-align: center; }
+            .footer-col ul li a { display: inline-block; }
+            .footer-right-icons { flex-direction: column; gap: 15px; }
+            .social-icons { justify-content: center; }
+            .legal-icons { justify-content: center; flex-wrap: wrap; }
+        }
+
+        /* ========== CHATBOT FLOTANTE ========== */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+        }
+
+        /* Burbuja principal */
+        .chatbot-bubble {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #003DA5, #002a7a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 61, 165, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .chatbot-bubble:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 28px rgba(0, 61, 165, 0.5);
+        }
+
+        .chatbot-bubble img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        /* Ventana desplegable */
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 10000;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        /* Header del chatbot */
+        .chatbot-header {
+            background: linear-gradient(135deg, #003DA5, #002a7a);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chatbot-header img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: contain;
+            background-color: white;
+            padding: 4px;
+        }
+
+        .chatbot-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .chatbot-header p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        /* Cuerpo del chatbot (mensajes) */
+        .chatbot-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+            max-width: 85%;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #003DA5, #00C853);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .message-avatar i {
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .message-bubble {
+            background-color: white;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: #1A1A1A;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .message.bot .message-bubble {
+            background-color: #e9ecef;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user .message-bubble {
+            background-color: #00C853;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* Input del chatbot */
+        .chatbot-input {
+            padding: 15px;
+            border-top: 1px solid #E0E0E0;
+            display: flex;
+            gap: 10px;
+            background-color: white;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #E0E0E0;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chatbot-input input:focus {
+            border-color: #00C853;
+        }
+
+        .chatbot-input button {
+            background-color: #003DA5;
+            border: none;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .chatbot-input button i {
+            color: white;
+            font-size: 1rem;
+        }
+
+        .chatbot-input button:hover {
+            background-color: #00C853;
+        }
+
+        @media screen and (max-width: 500px) {
+            .chatbot-window {
+                width: 300px;
+                height: 420px;
+                bottom: 75px;
+            }
+            .chatbot-bubble {
+                width: 55px;
+                height: 55px;
+            }
+            .chatbot-bubble img {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="interbank-header">
+    <div class="top-bar">
+        <ul class="top-nav">
+            <li><a href="#">PERSONAS</a></li>
+            <li><a href="#">NEGOCIOS</a></li>
+            <li><a href="#">EMPRESAS E INSTITUCIONES</a></li>
+        </ul>
+    </div>
+
+    <div class="main-bar">
+        <div class="nav-left">
+            <div class="logo-container">
+                <img class="logo" src='/static/images/logo.png' alt="Interbank Logo" onerror="this.onerror=null; this.style.display='none';">
+            </div>
+            <ul class="main-menu">
+                <li><a href="#">PRODUCTOS</a></li>
+                <li><a href="#">PROMOCIONES</a></li>
+                <li><a href="#">ZONA DIGITAL</a></li>
+                <li><a href="#">AYUDA Y CONTACTO</a></li>
+            </ul>
+            <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="nav-right">
+            <div class="icon-group">
+                <a href="#" class="icon-link"><i class="fas fa-gift"></i></a>
+                <a href="#" class="icon-link"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-search"></i></a>
+            </div>
+            <div class="btn-group">
+                <div class="dropdown">
+                    <button class="dropbtn btn-green">QUIERO SER CLIENTE <i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-content">
+                        <a href="#">Cuenta simple</a>
+                        <a href="#">Cuenta sueldo</a>
+                        <a href="#">Cuenta millonaria</a>
+                        <a href="#">Cuenta Super Tasa</a>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-blue">BANCA POR INTERNET</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-main-nav">
+            <li><a href="#">PRODUCTOS</a></li>
+            <li><a href="#">PROMOCIONES</a></li>
+            <li><a href="#">ZONA DIGITAL</a></li>
+            <li><a href="#">AYUDA Y CONTACTO</a></li>
+        </ul>
+        <div class="mobile-icon-group">
+            <a href="#" class="icon-link"><i class="fas fa-gift"></i> Regalo</a>
+            <a href="#" class="icon-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="#" class="icon-link"><i class="fas fa-search"></i> Buscar</a>
+        </div>
+        <div class="mobile-buttons">
+            <div class="dropdown-mobile">
+                <button class="mobile-dropbtn" id="mobileDropBtn">QUIERO SER CLIENTE <i class="fas fa-chevron-down"></i></button>
+                <div class="mobile-dropdown-content" id="mobileDropdownContent">
+                    <a href="#">Cuenta simple</a>
+                    <a href="#">Cuenta sueldo</a>
+                    <a href="#">Cuenta millonaria</a>
+                    <a href="#">Cuenta Super Tasa</a>
+                </div>
+            </div>
+            <a href="#" class="btn btn-blue">BANCA POR INTERNET</a>
+        </div>
+    </div>
+</header>
+
+<!-- CARRUSEL -->
+<section class="hero-carousel">
+    <div class="carousel-container" id="carouselContainer">
+        <div class="carousel-slide active" style="background-image: url('/static/images/hero.png');">
+            <div class="slide-content">
+                <h2>Créditos que impulsan<br> tus metas</h2>
+                <p>Tasa desde 0.99%* | Aprueba en minutos. ¡Beneficios exclusivos!</p>
+                <a href="#" class="btn-carousel">Conoce más →</a>
+            </div>
+        </div>
+        <div class="carousel-slide" style="background-image: url('/static/images/hero2.png');">
+            <div class="slide-content">
+                <h2>Ahorra con la Cuenta<br> Super Tasa</h2>
+                <p>Rentabilidad competitiva y sin mantenimiento. Haz crecer tu dinero.</p>
+                <a href="#" class="btn-carousel">Abrir cuenta →</a>
+            </div>
+        </div>
+        <div class="carousel-slide" style="background-image: url('/static/images/hero3.png');">
+            <div class="slide-content">
+                <h2>Zona Digital: <br>Banca desde tu celular</h2>
+                <p>Transferencias, pagos y más con solo un clic. Seguridad avanzada.</p>
+                <a href="#" class="btn-carousel">Descubrir app →</a>
+            </div>
+        </div>
+        <div class="carousel-slide" style="background-image: url('/static/images/hero4.png');">
+            <div class="slide-content">
+                <h2>Promociones exclusivas<br> para ti</h2>
+                <p>Cuotas sin intereses en miles de tiendas. ¡Aprovecha ahora!</p>
+                <a href="#" class="btn-carousel">Ver promos →</a>
+            </div>
+        </div>
+        <div class="carousel-arrow arrow-left" id="prevSlide"><i class="fas fa-chevron-left"></i></div>
+        <div class="carousel-arrow arrow-right" id="nextSlide"><i class="fas fa-chevron-right"></i></div>
+        <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+</section>
+
+<!-- SECCIÓN PRODUCTOS Y CAJA SORPRESAS -->
+<section class="products-section">
+    <div class="products-container">
+        <div class="products-grid-wrapper">
+            <div class="section-header-center"><h2>¿Qué productos necesitas hoy?</h2></div>
+            <div class="products-grid">
+                <div class="product-card"><div class="product-icon"><i class="fas fa-hand-holding-usd"></i></div><h3>Préstamo / Crédito</h3></div>
+                <div class="product-card"><div class="product-icon"><i class="far fa-credit-card"></i></div><h3>Tarjeta de Crédito</h3></div>
+                <div class="product-card"><div class="product-icon"><i class="fas fa-money-bill-wave"></i></div><h3>ExtraCash</h3></div>
+                <div class="product-card"><div class="product-icon"><i class="fas fa-piggy-bank"></i></div><h3>Cuenta de Ahorros</h3></div>
+                <div class="product-card"><div class="product-icon"><i class="fas fa-briefcase"></i></div><h3>Cuenta Sueldo</h3></div>
+                <div class="product-card"><div class="product-icon"><i class="fas fa-shield-alt"></i></div><h3>Seguro Tarjetas 360°</h3></div>
+                <div class="product-card"><div class="product-icon"><i class="fas fa-car"></i></div><h3>SOAT digital, desde S/35</h3></div>
+                <div class="product-card"><div class="product-icon"><i class="fas fa-calendar-check"></i></div><h3>Pago automático</h3></div>
+                <div class="product-card"><div class="product-icon"><i class="fas fa-chart-line"></i></div><h3>Tipo de cambio</h3></div>
+            </div>
+        </div>
+        <div class="surprise-box-wrapper">
+            <div class="surprise-card">
+                <div class="gift-corner"><i class="fas fa-gift"></i></div>
+                <span class="badge-for-you">PARA TI</span>
+                <h3>¡Caja de sorpresas!</h3>
+                <div class="surprise-subtitle">Ingresa tu DNI y descubre tus productos preaprobados</div>
+                <div class="dni-input-group">
+                    <input type="text" class="dni-input" placeholder="Ingrese su DNI" maxlength="8">
+                    <button class="btn-surprise">Ver productos</button>
+                </div>
+                <div class="legal-note">Solo para mayores de 18 años. Consulta términos.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PUNTAJE CREDITICIO FLOTANTE -->
+<div class="floating-credit-wrapper">
+    <div class="floating-credit-container">
+        <div class="credit-score-float">
+            <div class="score-left-float">
+                <img class="score-image-float" src="/static/images/medidor_puntaje.png" alt="Puntaje Crediticio">
+                <div class="score-text-float"><h3>Puntaje Crediticio</h3><p>Conoce tu evaluación aquí</p></div>
+            </div>
+            <div class="score-arrow-float"><i class="fas fa-arrow-right"></i></div>
+        </div>
+    </div>
+</div>
+
+<!-- SECCIÓN SOLUCIONES DIGITALES -->
+<section class="digital-solutions">
+    <div class="solutions-container">
+        <div class="solutions-title"><h2>Conoce nuestras <span>soluciones digitales.</span></h2></div>
+        <div class="solutions-grid">
+            <div class="solution-card"><div class="solution-icon-wrapper"><div class="solution-icon"><i class="fas fa-chart-line"></i></div></div><h3>Mis Finanzas</h3><div class="solution-description">Controla tus gastos, ahorra y planifica tu futuro desde un solo lugar.</div><a href="#" class="solution-link">Conoce más <i class="fas fa-arrow-right"></i></a></div>
+            <div class="solution-card"><div class="solution-icon-wrapper"><div class="solution-icon"><i class="fas fa-bolt"></i></div></div><h3>PLIN</h3><div class="solution-description">Envía y recibe dinero al instante solo con el número de celular.</div><a href="#" class="solution-link">Activar PLIN <i class="fas fa-arrow-right"></i></a></div>
+            <div class="solution-card"><div class="solution-icon-wrapper"><div class="solution-icon"><i class="fas fa-coins"></i></div></div><h3>Alcancía Virtual</h3><div class="solution-description">Ahorra de forma automática y alcanza tus metas más rápido.</div><a href="#" class="solution-link">Comenzar <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="interbank-footer">
+    <div class="footer-container">
+        <div class="footer-top">
+            <div class="footer-app-column">
+                <div class="footer-logo-area">
+                    <img class="footer-logo" src="/static/images/logo.png" alt="Interbank Logo" onerror="this.style.display='none'">
+                    <div class="footer-logo-text"><h4>Interbank APP</h4><p>Todas las operaciones desde tu celular</p></div>
+                </div>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn"><i class="fab fa-apple"></i> App Store</a>
+                    <a href="#" class="app-btn"><i class="fab fa-google-play"></i> Google Play</a>
+                    <a href="#" class="app-btn"><i class="fab fa-huawei"></i> AppGallery</a>
+                </div>
+            </div>
+            <div class="footer-col"><h4>Nosotros</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Sostenibilidad</a></li><li><a href="#">Corresponsalía</a></li><li><a href="#">Noticias</a></li><li><a href="#">Trabaja con nosotros</a></li><li><a href="#">Somos transparentes</a></li><li><a href="#">Canal Ético</a></li><li><a href="#">Agente Interbank</a></li><li><a href="#">GlobalNet</a></li></ul></div>
+            <div class="footer-col"><h4>Ayuda y contacto</h4><ul><li><a href="#">Canales oficiales</a></li><li><a href="#">Puntos de atención</a></li><li><a href="#">Canales digitales</a></li><li><a href="#">Centro de ayuda</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Protégete de los fraudes</a></li><li><a href="#">Comprobante electrónico</a></li><li><a href="#">Cronograma de pagos</a></li><li><a href="#">Actualiza tus datos</a></li></ul></div>
+            <div class="footer-col"><h4>Respaldo Interbank</h4><ul><li><a href="#">Shopstar</a></li><li><a href="#">CIMA</a></li></ul><div class="legal-section"><h4>Legales</h4><ul><li><a href="#">Tasas y tarifas</a></li><li><a href="#">Avisos legales</a></li><li><a href="#">Lista de notarios</a></li></ul></div></div>
+            <div class="footer-col footer-contact"><h4>Contáctanos</h4><p>Por WhatsApp con AVI, todos los días, las 24 horas</p><div class="whatsapp-contact"><i class="fab fa-whatsapp"></i><a href="#" class="whatsapp-number">993 119 000</a></div></div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">© Copyright 2024 - Todos los derechos reservados Banco Internacional del Perú S.A.A. Av. Carlos Villarán N°140, La Victoria, Lima, Perú RUC: 20100053455</div>
+            <div class="footer-right-icons"><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div><div class="legal-icons"><a href="#"><i class="fas fa-book"></i> Libro de reclamaciones</a><a href="#"><i class="fas fa-handshake"></i> Compromiso Interbank</a></div></div>
+        </div>
+    </div>
+</footer>
+
+<!-- CHATBOT FLOTANTE -->
+<div class="chatbot-container">
+    <div class="chatbot-bubble" id="chatbotBubble">
+        <!-- Reemplaza esta imagen con tu logo de Interbank -->
+        <img src="/static/images/chatbot.png" alt="Chatbot" onerror="this.src='https://placehold.co/40x40/003DA5/white?text=IB'">
+    </div>
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <img src="/static/images/chatbot.png" alt="Interbank" onerror="this.src='https://placehold.co/36x36/003DA5/white?text=IB'">
+            <div>
+                <h3>Asistente Interbank</h3>
+                <p>¡Hola! ¿En qué podemos ayudarte?</p>
+            </div>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="message bot">
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-bubble">¡Hola! Soy el asistente virtual de Interbank. ¿Cómo puedo ayudarte hoy?</div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" placeholder="Escribe tu mensaje..." id="chatbotInput">
+            <button id="chatbotSendBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Menú hamburguesa
+    (function() {
+        const hamburger = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if (mobileMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+        const mobileDropBtn = document.getElementById('mobileDropBtn');
+        const mobileDropContent = document.getElementById('mobileDropdownContent');
+        if (mobileDropBtn && mobileDropContent) {
+            mobileDropBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                mobileDropContent.classList.toggle('show');
+            });
+        }
+    })();
+
+    // Carrusel automático
+    document.addEventListener('DOMContentLoaded', () => {
+        const slides = document.querySelectorAll('.carousel-slide');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentIndex = 0;
+        let autoInterval;
+        const totalSlides = slides.length;
+
+        function createDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === currentIndex) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.dot').forEach((dot, idx) => {
+                idx === currentIndex ? dot.classList.add('active') : dot.classList.remove('active');
+            });
+        }
+
+        function goToSlide(index) {
+            if (index < 0) index = totalSlides - 1;
+            if (index >= totalSlides) index = 0;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentIndex = index;
+            updateDots();
+            resetAutoPlay();
+        }
+
+        function nextSlide() { goToSlide(currentIndex + 1); }
+        function prevSlide() { goToSlide(currentIndex - 1); }
+
+        function startAutoPlay() { autoInterval = setInterval(nextSlide, 5500); }
+        function resetAutoPlay() { if (autoInterval) clearInterval(autoInterval); startAutoPlay(); }
+
+        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.preventDefault(); prevSlide(); });
+        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.preventDefault(); nextSlide(); });
+
+        createDots();
+        startAutoPlay();
+
+        const container = document.getElementById('carouselContainer');
+        if (container) {
+            container.addEventListener('mouseenter', () => clearInterval(autoInterval));
+            container.addEventListener('mouseleave', startAutoPlay);
+        }
+    });
+
+    // Configuración del chatbot con backend
+    const chatbotBubble = document.getElementById('chatbotBubble');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatbotInput = document.getElementById('chatbotInput');
+    const chatbotSendBtn = document.getElementById('chatbotSendBtn');
+    const chatbotBody = document.getElementById('chatbotBody');
+
+    // Estado para evitar múltiples envíos
+    let isSending = false;
+
+    // Abrir/cerrar chatbot
+    chatbotBubble.addEventListener('click', () => {
+        chatbotWindow.classList.toggle('active');
+    });
+
+    // Función para agregar mensaje del usuario al chat visual
+    function addUserMessage(message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'message user';
+        messageDiv.innerHTML = `
+            <div class="message-avatar"><i class="fas fa-user"></i></div>
+            <div class="message-bubble">${escapeHtml(message)}</div>
+        `;
+        chatbotBody.appendChild(messageDiv);
+        chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    // Función para agregar mensaje del bot (loading primero, luego reemplazar)
+    function addBotMessage(message, isLoading = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'message bot';
+        if (isLoading) {
+            messageDiv.id = 'loading-message';
+            messageDiv.innerHTML = `
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-bubble">
+                    <div class="typing-indicator">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            `;
+        } else {
+            messageDiv.innerHTML = `
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-bubble">${escapeHtml(message)}</div>
+            `;
+        }
+        chatbotBody.appendChild(messageDiv);
+        chatbotBody.scrollTop = chatbotBody.scrollHeight;
+        return messageDiv;
+    }
+
+    // Reemplazar mensaje de loading por respuesta real
+    function replaceLoadingMessage(responseText) {
+        const loadingMsg = document.getElementById('loading-message');
+        if (loadingMsg) {
+            loadingMsg.innerHTML = `
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-bubble">${escapeHtml(responseText)}</div>
+            `;
+            loadingMsg.removeAttribute('id');
+        }
+    }
+
+    // Función para escapar HTML y evitar XSS
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Enviar mensaje al backend
+    async function sendMessageToBackend(message) {
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: message })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            return data.response || "Lo siento, no pude procesar tu solicitud.";
+        } catch (error) {
+            console.error('Error:', error);
+            return "Lo siento, hubo un problema de conexión. Por favor, intenta de nuevo más tarde.";
+        }
+    }
+
+    // Función principal para manejar el envío de mensajes
+    async function sendMessage() {
+        const message = chatbotInput.value.trim();
+        if (message === '' || isSending) return;
+        
+        isSending = true;
+        
+        // Deshabilitar input mientras se envía
+        chatbotInput.disabled = true;
+        chatbotSendBtn.disabled = true;
+        
+        // Mostrar mensaje del usuario
+        addUserMessage(message);
+        chatbotInput.value = '';
+        
+        // Mostrar indicador de escritura del bot
+        addBotMessage('', true);
+        
+        // Enviar al backend y obtener respuesta
+        const botResponse = await sendMessageToBackend(message);
+        
+        // Reemplazar indicador con respuesta real
+        replaceLoadingMessage(botResponse);
+        
+        // Re-habilitar input
+        chatbotInput.disabled = false;
+        chatbotSendBtn.disabled = false;
+        chatbotInput.focus();
+        
+        isSending = false;
+    }
+
+    // Event listeners
+    chatbotSendBtn.addEventListener('click', sendMessage);
+    chatbotInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    // Agregar estilos CSS para el indicador de escritura
+    const style = document.createElement('style');
+    style.textContent = `
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 4px 0;
+        }
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background-color: #888;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-6px); opacity: 1; }
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>

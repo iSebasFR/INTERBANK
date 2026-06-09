@@ -1,0 +1,42 @@
+# Archivos de entorno y secretos
+.env
+*.env
+*.env.local
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs y bases de datos
+*.log
+*.sql
+*.sqlite
+
+# Archivos de prueba temporales
+test_*.py
+temp_*
+
+# Tus imágenes estáticas (opcional - si pesan mucho)
+# static/images/*.png
+# static/images/*.jpg
